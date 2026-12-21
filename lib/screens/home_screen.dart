@@ -395,15 +395,30 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Segmented Pill: All Games | Favorite (smooth finger-synced sliding indicator)
+              // Segmented Pill: All Games | Favorite (3D recessed track + raised sliding capsule)
               Expanded(
                 child: Container(
-                  height: 50,
+                  height: 52,
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.appBarPill,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.14), width: 1),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFF120814),
+                        Color(0xFF1E1022),
+                        Color(0xFF28172D),
+                      ],
+                    ),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.16), width: 1.1),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x99000000),
+                        blurRadius: 10,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: AnimatedBuilder(
                     animation: _pageController,
@@ -418,7 +433,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       return Stack(
                         children: [
-                          // Smoothly sliding active capsule
+                          // Raised 3D sliding active capsule
                           Align(
                             alignment: Alignment(alignX, 0),
                             child: FractionallySizedBox(
@@ -426,12 +441,27 @@ class _HomeScreenState extends State<HomeScreen> {
                               heightFactor: 1.0,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  color: AppColors.activeTab,
                                   borderRadius: BorderRadius.circular(999),
+                                  gradient: const LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Color(0xFF4B4050),
+                                      Color(0xFF332B37),
+                                      Color(0xFF241E28),
+                                    ],
+                                  ),
                                   border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.12),
+                                    color: Colors.white.withValues(alpha: 0.22),
                                     width: 1,
                                   ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x88000000),
+                                      blurRadius: 6,
+                                      offset: Offset(0, 2.5),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -450,6 +480,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         color: allColor,
                                         fontSize: 15,
                                         fontWeight: FontWeight.w600,
+                                        shadows: const [
+                                          Shadow(color: Color(0x99000000), blurRadius: 3, offset: Offset(0, 1.5)),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -466,6 +499,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         color: favColor,
                                         fontSize: 15,
                                         fontWeight: FontWeight.w600,
+                                        shadows: const [
+                                          Shadow(color: Color(0x99000000), blurRadius: 3, offset: Offset(0, 1.5)),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -480,21 +516,43 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              // Circular Settings button (replaces Trophy icon)
+              // Raised 3D Circular Settings button (replaces Trophy icon)
               GestureDetector(
                 onTap: _openSettings,
                 child: Container(
-                  width: 50,
-                  height: 50,
+                  width: 52,
+                  height: 52,
                   decoration: BoxDecoration(
-                    color: AppColors.appBarPill,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.14), width: 1),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFF36243B),
+                        Color(0xFF211226),
+                        Color(0xFF140918),
+                      ],
+                    ),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.18), width: 1.1),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x99000000),
+                        blurRadius: 8,
+                        offset: Offset(0, 3.5),
+                      ),
+                    ],
                   ),
                   child: const Icon(
                     Icons.settings_rounded,
-                    color: Color(0xFFAFA2B6),
-                    size: 24,
+                    color: Color(0xFFBFB3C6),
+                    size: 25,
+                    shadows: [
+                      Shadow(
+                        color: Color(0xAA000000),
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
                   ),
                 ),
               ),
