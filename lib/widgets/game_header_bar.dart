@@ -154,7 +154,7 @@ class _HeaderIconButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
-        height: double.infinity,
+        height: 52,
         child: Padding(
           padding: padding,
           child: Center(
