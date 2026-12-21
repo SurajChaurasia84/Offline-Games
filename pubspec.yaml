@@ -71,6 +71,11 @@ flutter:
     - assets/icon.png
     - assets/icons/
 
+  fonts:
+    - family: NumberFont
+      fonts:
+        - asset: assets/fonts/NumberFont.ttf
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
