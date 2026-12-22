@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../games/find_number_game.dart';
+import '../games/save_the_doge_game.dart';
+import '../games/word_search_game.dart';
 import '../models/game_item.dart';
 import '../widgets/game_header_bar.dart';
 
 /// Game host screen using the reusable 3D pill GameHeaderBar
-/// and an exit confirmation popup when leaving a game.
-class GameShellScreen extends StatelessWidget {
+/// and an exit confirmation popup only when leaving active gameplay.
+class GameShellScreen extends StatefulWidget {
   const GameShellScreen({
     super.key,
     required this.game,
@@ -21,6 +23,27 @@ class GameShellScreen extends StatelessWidget {
   final VoidCallback onToggleFavorite;
   final VoidCallback onToggleSound;
 
+  @override
+  State<GameShellScreen> createState() => _GameShellScreenState();
+}
+
+class _GameShellScreenState extends State<GameShellScreen> {
+  bool _inGameplay = false;
+
+  void _setInGameplay(bool value) {
+    if (mounted && _inGameplay != value) {
+      setState(() => _inGameplay = value);
+    }
+  }
+
+  Future<void> _handleBackPressed(BuildContext context) async {
+    if (!_inGameplay) {
+      Navigator.of(context).pop();
+      return;
+    }
+    await _confirmExit(context);
+  }
+
   Future<void> _confirmExit(BuildContext context) async {
     final shouldExit = await showDialog<bool>(
       context: context,
@@ -34,11 +57,12 @@ class GameShellScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final game = widget.game;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
-          _confirmExit(context);
+          _handleBackPressed(context);
         }
       },
       child: Scaffold(
@@ -47,11 +71,11 @@ class GameShellScreen extends StatelessWidget {
           children: [
             // Reusable exact-reference 3D pill header bar
             GameHeaderBar(
-              isFavorite: isFavorite,
-              soundEnabled: soundEnabled,
-              onBack: () => _confirmExit(context),
-              onToggleFavorite: onToggleFavorite,
-              onToggleSound: onToggleSound,
+              isFavorite: widget.isFavorite,
+              soundEnabled: widget.soundEnabled,
+              onBack: () => _handleBackPressed(context),
+              onToggleFavorite: widget.onToggleFavorite,
+              onToggleSound: widget.onToggleSound,
             ),
 
             // Game Viewport below the header
@@ -60,11 +84,26 @@ class GameShellScreen extends StatelessWidget {
                 top: false,
                 child: game.id == 'find_number'
                     ? FindNumberGame(
-                        soundEnabled: soundEnabled,
-                        onToggleSound: onToggleSound,
-                        onGoHome: () => _confirmExit(context),
+                        soundEnabled: widget.soundEnabled,
+                        onToggleSound: widget.onToggleSound,
+                        onGoHome: () => _handleBackPressed(context),
+                        onGameplayStateChanged: _setInGameplay,
                       )
-                    : Center(
+                    : game.id == 'word_finder'
+                        ? WordSearchGame(
+                            soundEnabled: widget.soundEnabled,
+                            onToggleSound: widget.onToggleSound,
+                            onGoHome: () => _handleBackPressed(context),
+                            onGameplayStateChanged: _setInGameplay,
+                          )
+                        : game.id == 'save_the_doge'
+                            ? SaveTheDogeGame(
+                                soundEnabled: widget.soundEnabled,
+                                onToggleSound: widget.onToggleSound,
+                                onGoHome: () => _handleBackPressed(context),
+                                onGameplayStateChanged: _setInGameplay,
+                              )
+                            : Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
