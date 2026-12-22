@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../widgets/sprite_ui.dart';
 
 enum _DogeScreen { start, playing }
 
@@ -670,10 +671,10 @@ class _SaveTheDogeGameState extends State<SaveTheDogeGame> with SingleTickerProv
                       'SAVE THE DOGE',
                       textAlign: TextAlign.center,
                       style: TextStyle(
+                        fontFamily: 'GameDisplay',
                         color: Color(0xFF1E293B),
                         fontSize: 30,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.0,
+                        letterSpacing: 1.2,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -774,43 +775,14 @@ class _SaveTheDogeGameState extends State<SaveTheDogeGame> with SingleTickerProv
                       ),
                     ),
                     const SizedBox(height: 24),
-                    // Primary Play Button
-                    GestureDetector(
+                    // Primary Play Button (300Mind Sprite)
+                    SpritePillButton(
+                      label: 'PLAY LEVEL $_level',
+                      icon: Icons.play_arrow_rounded,
+                      width: 230,
+                      height: 58,
+                      fontSize: 18,
                       onTap: () => _startPlayingLevel(_level),
-                      child: Container(
-                        width: 220,
-                        height: 54,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0xFF4ADE80), Color(0xFF16A34A)],
-                          ),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: Colors.white, width: 2.5),
-                          boxShadow: const [
-                            BoxShadow(color: Color(0xFF15803D), offset: Offset(0, 4)),
-                            BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 6)),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 30),
-                            const SizedBox(width: 6),
-                            Text(
-                              'PLAY LEVEL $_level',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.6,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                     ),
                   ],
                 ),
@@ -969,7 +941,12 @@ class _SaveTheDogeGameState extends State<SaveTheDogeGame> with SingleTickerProv
             ),
             const Text(
               'Completed!',
-              style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900),
+              style: TextStyle(
+                fontFamily: 'GameDisplay',
+                color: Colors.white,
+                fontSize: 28,
+                letterSpacing: 0.8,
+              ),
             ),
             const SizedBox(height: 20),
             Row(
