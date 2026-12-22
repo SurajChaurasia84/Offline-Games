@@ -70,11 +70,23 @@ flutter:
   assets:
     - assets/icon.png
     - assets/icons/
+    - assets/ui/
 
   fonts:
     - family: NumberFont
       fonts:
         - asset: assets/fonts/NumberFont.ttf
+    - family: GameDisplay
+      fonts:
+        - asset: assets/fonts/GROBOLD.ttf
+    - family: AristonComic
+      fonts:
+        - asset: assets/fonts/AristonComic.ttf
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/Oswald-SemiBold.ttf
+        - asset: assets/fonts/Oswald-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:
