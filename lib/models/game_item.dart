@@ -111,6 +111,17 @@ const List<GameItem> kGameCatalog = [
     cardTint: Color(0xFF4B3736),
   ),
   GameItem(
+    id: 'save_the_doge',
+    title: 'SAVE THE DOGE',
+    category: 'PUZZLE',
+    accentTop: Color(0xFFFDE68A),
+    accentBottom: Color(0xFFF59E0B),
+    fallbackIcon: Icons.pets_rounded,
+    badgeText: '150',
+    badgeColor: AppColors.badgeOrange,
+    cardTint: Color(0xFF4A3D39),
+  ),
+  GameItem(
     id: 'find_number',
     title: 'FIND NUMBER',
     category: 'PUZZLE',
