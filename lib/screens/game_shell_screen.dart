@@ -4,6 +4,7 @@ import '../games/save_the_doge_game.dart';
 import '../games/word_search_game.dart';
 import '../models/game_item.dart';
 import '../widgets/game_header_bar.dart';
+import '../widgets/sprite_ui.dart';
 
 /// Game host screen using the reusable 3D pill GameHeaderBar
 /// and an exit confirmation popup only when leaving active gameplay.
@@ -170,100 +171,61 @@ class _ExitGameDialog extends StatelessWidget {
     return Center(
       child: Material(
         color: Colors.transparent,
-        child: Container(
-          width: 286,
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
-          decoration: BoxDecoration(
-            color: const Color(0xFF93CCF0),
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: const Color(0xFF2C82B9), width: 2.5),
-            boxShadow: const [
-              BoxShadow(color: Color(0x44000000), blurRadius: 16, offset: Offset(0, 6)),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+        child: SizedBox(
+          width: 300,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              const Text(
-                'Exit Game?',
-                style: TextStyle(
-                  color: Color(0xFF0F2F4C),
-                  fontSize: 28,
-                  fontWeight: FontWeight.w600,
-                ),
+              Positioned.fill(
+                child: Image.asset('assets/ui/panel_blue.png', fit: BoxFit.fill),
               ),
-              const SizedBox(height: 18),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _SkySquareBtn(
-                    icon: Icons.home_outlined,
-                    label: 'Exit',
-                    onTap: () => Navigator.of(context).pop(true),
-                  ),
-                  _SkySquareBtn(
-                    icon: Icons.play_arrow_rounded,
-                    label: 'Stay',
-                    iconSize: 44,
-                    onTap: () => Navigator.of(context).pop(false),
-                  ),
-                ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(26, 28, 26, 28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Exit Game?',
+                      style: TextStyle(
+                        fontFamily: 'GameDisplay',
+                        color: Colors.white,
+                        fontSize: 28,
+                        letterSpacing: 0.8,
+                        shadows: [
+                          Shadow(color: Color(0x66000000), offset: Offset(0, 2), blurRadius: 4),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        SpritePillButton(
+                          label: 'Exit',
+                          isRed: true,
+                          width: 112,
+                          height: 46,
+                          fontSize: 16,
+                          icon: Icons.home_rounded,
+                          onTap: () => Navigator.of(context).pop(true),
+                        ),
+                        SpritePillButton(
+                          label: 'Stay',
+                          isRed: false,
+                          width: 112,
+                          height: 46,
+                          fontSize: 16,
+                          icon: Icons.play_arrow_rounded,
+                          onTap: () => Navigator.of(context).pop(false),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _SkySquareBtn extends StatelessWidget {
-  const _SkySquareBtn({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.iconSize = 34,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final double iconSize;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 74,
-            height: 74,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFFFFF), Color(0xFFDCEEFB)],
-              ),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFF2C82B9), width: 2.2),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFF2C82B9), offset: Offset(0, 3), blurRadius: 0),
-              ],
-            ),
-            child: Icon(icon, color: const Color(0xFF2C82B9), size: iconSize),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              color: Color(0xFF0F2F4C),
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
       ),
     );
   }
