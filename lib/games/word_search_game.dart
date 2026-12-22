@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../widgets/sprite_ui.dart';
 
 enum _WordScreen { start, playing }
 
@@ -69,14 +70,68 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
   ];
 
   static const List<_LevelPack> _packs = [
+    // Levels 1-10: 5x5 (max word len 5)
     _LevelPack(gridSize: 5, seconds: 150, words: ['SPOON', 'OVEN', 'PAN', 'POT', 'POUR', 'OIL']),
     _LevelPack(gridSize: 5, seconds: 145, words: ['LION', 'BEAR', 'DEER', 'WOLF', 'FROG', 'CAT']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['RAIN', 'SNOW', 'WIND', 'HAIL', 'MIST', 'SUN']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['GOLD', 'PINK', 'BLUE', 'GRAY', 'CYAN', 'RED']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['CAKE', 'MILK', 'RICE', 'SOUP', 'BREAD', 'TEA']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['HAND', 'FOOT', 'EYES', 'NOSE', 'EARS', 'CHIN']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['SHOE', 'COAT', 'BELT', 'SOCK', 'VEST', 'HAT']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['BOOK', 'DESK', 'PEN', 'GLUE', 'TAPE', 'NOTE']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['BIKE', 'TAXI', 'BOAT', 'JEEP', 'TRAM', 'BUS']),
+    _LevelPack(gridSize: 5, seconds: 145, words: ['TREE', 'LEAF', 'ROSE', 'SEED', 'ROOT', 'BARK']),
+
+    // Levels 11-28: 6x6 (max word len 6)
     _LevelPack(gridSize: 6, seconds: 150, words: ['APPLE', 'MANGO', 'GRAPE', 'PEACH', 'PLUM', 'KIWI']),
     _LevelPack(gridSize: 6, seconds: 150, words: ['EARTH', 'MARS', 'VENUS', 'MOON', 'STAR', 'ORBIT']),
     _LevelPack(gridSize: 6, seconds: 155, words: ['OCEAN', 'RIVER', 'CORAL', 'WHALE', 'SHARK', 'WAVE']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['PIZZA', 'PASTA', 'TACOS', 'SALAD', 'DONUT', 'FRIES']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['TIGER', 'ZEBRA', 'HORSE', 'SHEEP', 'CAMEL', 'KOALA']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['EAGLE', 'ROBIN', 'CRANE', 'DUCK', 'SWAN', 'HAWK']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['CHAIR', 'TABLE', 'COUCH', 'LAMP', 'CLOCK', 'SHELF']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['MOUSE', 'SCREEN', 'CABLE', 'DRIVE', 'PIXEL', 'CODE']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['CLOUD', 'STORM', 'FROST', 'BREEZE', 'SUNNY', 'FOG']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['NURSE', 'PILOT', 'CHEF', 'ACTOR', 'JUDGE', 'BAKER']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['SWORD', 'SHIELD', 'CROWN', 'ARMOR', 'CASTLE', 'KING']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['SILVER', 'COPPER', 'BRONZE', 'STEEL', 'IRON', 'NICKEL']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['CARROT', 'ONION', 'POTATO', 'RADISH', 'CORN', 'PEAS']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER', 'MARCH', 'JUNE']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['TEMPLE', 'BRIDGE', 'STREET', 'PLAZA', 'TOWER', 'PARK']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['CANDLE', 'MIRROR', 'PILLOW', 'CARPET', 'DUVET', 'RUG']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['HAPPY', 'BRAVE', 'CALM', 'SMART', 'KIND', 'PROUD']),
+    _LevelPack(gridSize: 6, seconds: 155, words: ['SMILE', 'LAUGH', 'DANCE', 'DREAM', 'CHEER', 'RELAX']),
+
+    // Levels 29-45: 7x7 (max word len 7)
     _LevelPack(gridSize: 7, seconds: 160, words: ['GUITAR', 'PIANO', 'DRUMS', 'FLUTE', 'VIOLIN', 'SONG']),
     _LevelPack(gridSize: 7, seconds: 160, words: ['SOCCER', 'TENNIS', 'BOXING', 'GOLF', 'CHESS', 'TRACK']),
     _LevelPack(gridSize: 7, seconds: 165, words: ['TRAIN', 'PLANE', 'HOTEL', 'BEACH', 'MAP', 'TRIP']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['DOLPHIN', 'PENGUIN', 'OCTOPUS', 'TURTLE', 'SEAL', 'CRAB']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['ORANGE', 'BANANA', 'CHERRY', 'PAPAYA', 'MELON', 'GUAVA']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['SATURN', 'URANUS', 'GALAXY', 'COMET', 'METEOR', 'ROCKET']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['JACKET', 'SWEATER', 'GLOVES', 'SCARF', 'SHORTS', 'JEANS']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['KITCHEN', 'BALCONY', 'GARAGE', 'BEDROOM', 'GARDEN', 'ATTIC']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['HAMMER', 'WRENCH', 'LADDER', 'CHISEL', 'DRILL', 'NAILS']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['DIAMOND', 'EMERALD', 'RUBY', 'CRYSTAL', 'PEARL', 'AMBER']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['DESERT', 'CANYON', 'VALLEY', 'ISLAND', 'GLACIER', 'FOREST']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['COOKIE', 'MUFFIN', 'WAFFLE', 'PRETZEL', 'BROWNIE', 'CANDY']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['PANTHER', 'CHEETAH', 'GIRAFFE', 'MONKEY', 'RABBIT', 'PANDA']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['TEACHER', 'PAINTER', 'DENTIST', 'FARMER', 'WRITER', 'SINGER']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['COMPASS', 'LANTERN', 'TENT', 'CAMPING', 'HIKING', 'TRAIL']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['BATTERY', 'CAMERA', 'PRINTER', 'ROUTER', 'TABLET', 'LAPTOP']),
+    _LevelPack(gridSize: 7, seconds: 165, words: ['PURPLE', 'CRIMSON', 'INDIGO', 'YELLOW', 'MAROON', 'TEAL']),
+
+    // Levels 46-55: 8x8 (max word len 8)
+    _LevelPack(gridSize: 8, seconds: 180, words: ['ELEPHANT', 'KANGAROO', 'SQUIRREL', 'FLAMINGO', 'PEACOCK', 'PARROT']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['HAZELNUT', 'AVOCADO', 'COCONUT', 'APRICOT', 'CHESTNUT', 'ALMOND']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['MOUNTAIN', 'VOLCANO', 'RIVERBED', 'MEADOW', 'PLATEAU', 'PRAIRIE']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['KEYBOARD', 'SPEAKER', 'MONITOR', 'SCANNER', 'CHARGER', 'HEADSET']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['FOOTBALL', 'BASEBALL', 'CYCLING', 'ARCHERY', 'SWIMMING', 'CRICKET']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['UNIVERSE', 'ASTEROID', 'NEBULA', 'ECLIPSE', 'GRAVITY', 'HORIZON']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['TREASURE', 'PYRAMID', 'PHARAOH', 'ARTIFACT', 'MUSEUM', 'STATUE']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['RAINBOW', 'THUNDER', 'CYCLONE', 'TORNADO', 'MONSOON', 'BLIZZARD']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['FESTIVAL', 'CARNIVAL', 'FIREWORK', 'PARADE', 'BALLOON', 'CONFETTI']),
+    _LevelPack(gridSize: 8, seconds: 180, words: ['CHAMPION', 'VICTORY', 'TROPHY', 'MEDAL', 'CONQUEST', 'LEGEND']),
   ];
 
   _WordScreen _screen = _WordScreen.start;
@@ -171,6 +226,13 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
     final rng = Random(seed * 997 + 42);
     final sorted = List<String>.from(words)..sort((a, b) => b.length.compareTo(a.length));
 
+    const diagDirs = [
+      Point(1, 1),   // Down-Right
+      Point(1, -1),  // Down-Left
+      Point(-1, -1), // Up-Left
+      Point(-1, 1),  // Up-Right
+    ];
+
     const dirs = [
       Point(0, 1),   // Right
       Point(1, 0),   // Down
@@ -182,7 +244,7 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
       Point(-1, 1),  // Up-Right
     ];
 
-    for (int attempt = 0; attempt < 40; attempt++) {
+    for (int attempt = 0; attempt < 80; attempt++) {
       final board = List.generate(_gridSize, (_) => List.filled(_gridSize, ''));
       final placed = <_WordPlacement>[];
       bool allOk = true;
@@ -191,8 +253,12 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
         final word = sorted[wIdx];
         bool ok = false;
 
-        for (int tries = 0; tries < 120; tries++) {
-          final dir = dirs[rng.nextInt(dirs.length)];
+        for (int tries = 0; tries < 150; tries++) {
+          // Force first 2 words to prioritize diagonal placement so every level has diagonal words
+          final useDiagOnly = wIdx < 2 && tries < 90;
+          final dir = useDiagOnly
+              ? diagDirs[rng.nextInt(diagDirs.length)]
+              : dirs[rng.nextInt(dirs.length)];
           final startR = rng.nextInt(_gridSize);
           final startC = rng.nextInt(_gridSize);
           final endR = startR + dir.x * (word.length - 1);
@@ -452,35 +518,35 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
 
                 const SizedBox(height: 14),
 
-                // Bottom Hint Pill Button
+                // Bottom Hint Pill Button (300Mind yellow sprite)
                 GestureDetector(
                   onTap: _useHint,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 11),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFFFDE047), Color(0xFFF59E0B)],
-                      ),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: const Color(0xFFB45309), width: 2),
-                      boxShadow: const [
-                        BoxShadow(color: Color(0xFF92400E), offset: Offset(0, 3), blurRadius: 0),
-                      ],
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
+                  child: SizedBox(
+                    width: 164,
+                    height: 50,
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        Icon(Icons.lightbulb_rounded, color: Color(0xFF78350F), size: 22),
-                        SizedBox(width: 8),
-                        Text(
-                          'HINT',
-                          style: TextStyle(
-                            color: Color(0xFF451A03),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.6,
+                        Positioned.fill(
+                          child: Image.asset('assets/ui/s1_39_223x78.png', fit: BoxFit.fill),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 3),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.lightbulb_rounded, color: Color(0xFF78350F), size: 22),
+                              SizedBox(width: 6),
+                              Text(
+                                'HINT',
+                                style: TextStyle(
+                                  fontFamily: 'GameDisplay',
+                                  color: Color(0xFF451A03),
+                                  fontSize: 18,
+                                  letterSpacing: 0.8,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -555,10 +621,10 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
                   'WORD SEARCH',
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: 'GameDisplay',
                     color: Colors.white,
                     fontSize: 30,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1.2,
+                    letterSpacing: 1.4,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -593,8 +659,8 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
                       ),
                       const SizedBox(height: 14),
                       Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
+                        spacing: 10,
+                        runSpacing: 10,
                         alignment: WrapAlignment.center,
                         children: List.generate(_packs.length, (i) {
                           final lvl = i + 1;
@@ -604,8 +670,8 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
                           return GestureDetector(
                             onTap: unlocked ? () => _startLevel(lvl) : null,
                             child: Container(
-                              width: 56,
-                              height: 56,
+                              width: 50,
+                              height: 50,
                               decoration: BoxDecoration(
                                 gradient: unlocked
                                     ? LinearGradient(
@@ -653,42 +719,14 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
                   ),
                 ),
                 const SizedBox(height: 24),
-                // Primary Play Button
-                GestureDetector(
+                // Primary Play Button (300Mind Sprite)
+                SpritePillButton(
+                  label: 'PLAY LEVEL $_level',
+                  icon: Icons.play_arrow_rounded,
+                  width: 230,
+                  height: 58,
+                  fontSize: 18,
                   onTap: () => _startLevel(_level),
-                  child: Container(
-                    width: 220,
-                    height: 54,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFF4ADE80), Color(0xFF16A34A)],
-                      ),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: Colors.white, width: 2.5),
-                      boxShadow: const [
-                        BoxShadow(color: Color(0xFF15803D), offset: Offset(0, 4)),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 30),
-                        const SizedBox(width: 6),
-                        Text(
-                          'PLAY LEVEL $_level',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.6,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -803,7 +841,7 @@ class _WordSearchGameState extends State<WordSearchGame> with SingleTickerProvid
                 child: Text(
                   _grid[r][c],
                   style: TextStyle(
-                    fontSize: _gridSize <= 5 ? 25 : (_gridSize == 6 ? 22 : 19),
+                    fontSize: _gridSize <= 5 ? 25 : (_gridSize == 6 ? 22 : (_gridSize == 7 ? 19 : 16)),
                     fontWeight: FontWeight.w800,
                     color: highlighted ? Colors.white : const Color(0xFF0F172A),
                   ),
