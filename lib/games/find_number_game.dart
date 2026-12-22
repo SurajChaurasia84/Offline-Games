@@ -17,11 +17,13 @@ class FindNumberGame extends StatefulWidget {
     required this.soundEnabled,
     required this.onToggleSound,
     required this.onGoHome,
+    this.onGameplayStateChanged,
   });
 
   final bool soundEnabled;
   final VoidCallback onToggleSound;
   final VoidCallback onGoHome;
+  final ValueChanged<bool>? onGameplayStateChanged;
 
   @override
   State<FindNumberGame> createState() => _FindNumberGameState();
@@ -196,6 +198,7 @@ class _FindNumberGameState extends State<FindNumberGame> with TickerProviderStat
       _justFoundNumber = null;
       _showStartPointer = true;
     });
+    widget.onGameplayStateChanged?.call(true);
 
     _startTimer();
   }
@@ -305,9 +308,9 @@ class _FindNumberGameState extends State<FindNumberGame> with TickerProviderStat
                     'FIND THE NUMBER',
                     textAlign: TextAlign.center,
                     style: TextStyle(
+                      fontFamily: 'GameDisplay',
                       fontSize: 33,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.6,
+                      letterSpacing: 0.8,
                       foreground: Paint()
                         ..style = PaintingStyle.stroke
                         ..strokeWidth = 6
@@ -318,9 +321,9 @@ class _FindNumberGameState extends State<FindNumberGame> with TickerProviderStat
                     'FIND THE NUMBER',
                     textAlign: TextAlign.center,
                     style: TextStyle(
+                      fontFamily: 'GameDisplay',
                       fontSize: 33,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.6,
+                      letterSpacing: 0.8,
                       color: Colors.white,
                     ),
                   ),
@@ -551,8 +554,8 @@ class _FindNumberGameState extends State<FindNumberGame> with TickerProviderStat
                 child: Text(
                   '${cell.value}',
                   style: TextStyle(
-                    fontFamily: 'NumberFont',
-                    fontSize: cell.fontSize + 1.5,
+                    fontFamily: 'AristonComic',
+                    fontSize: cell.fontSize + 2.0,
                     fontWeight: FontWeight.w400,
                     color: isWrong
                         ? const Color(0xFFDC2626)
